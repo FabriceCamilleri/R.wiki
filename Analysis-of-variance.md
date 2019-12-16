@@ -9,16 +9,16 @@ Y=XB+U
 `B=matrix(data=c(5, 1.2, 0.8, 1.25, 0.75), ncol=1)`
 
 ### Creation of Y
-Y=X%x%B+rnorm(500)
+`Y=X%x%B+rnorm(500)`
 
 Creation of the factor vector
-F=factor(c(rep(1,110), rep(2, 130), rep(3, 140), rep(4, 120)))
+`F=factor(c(rep(1,110), rep(2, 130), rep(3, 140), rep(4, 120)))`
 
 ### Visualization of the boxplots
-boxplot(Y~F)
+`boxplot(Y~F)`
 
 ### Variance analysis
-VA=lm(Y~F)
+`VA=lm(Y~F)`
 
 `Call:`
 `lm(formula = Y ~ F)`
@@ -40,9 +40,12 @@ VA=lm(Y~F)
 `Multiple R-squared:  0.07579,   Adjusted R-squared:  0.0702 `
 `F-statistic: 13.56 on 3 and 496 DF,  p-value: 1.629e-08`
 
+Here we can can see the column 2 of X, corresponding to the F1 factor has been deleted. This is the way to get a matrix of full rank, and thus to be able to reverse it. So we don't have any F1. 
+
+
 
 ### Fisher text (ANOVA)
-anova(VA)
+`anova(VA)`
 
 `Analysis of Variance Table`
 
@@ -53,6 +56,29 @@ anova(VA)
 `---`
 `Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1`
 
+This is a fisher test:
+- H0: the factors have no influcences on Y
+- H1: at least one factor has an influence on Y
+if the p-value is very small (in general smaller than 5%) we reject H0.
+if the p-value is big (in general greater than 5%) we cannot reject H0.
+
+### Tukey test
+`ANOVA=aov(FA`)
+`TUKEY <- TukeyHSD(x=ANOVA, 'F', conf.level=0.95)`
+
+`  Tukey multiple comparisons of means`
+    `95% family-wise confidence level`
+
+`Fit: aov(formula = FA)`
+
+`$F`
+           `diff        lwr        upr     p adj`
+`2-1 -0.60533972 -0.9533663 -0.2573131 0.0000538`
+`3-1  0.04467914 -0.2976032  0.3869615 0.9868663`
+`4-1 -0.52287298 -0.8774837 -0.1682623 0.0009298`
+`3-2  0.65001886  0.3228130  0.9772247 0.0000026`
+`4-2  0.08246674 -0.2576144  0.4225479 0.9240034`
+`4-3 -0.56755212 -0.9017525 -0.2333518 0.0000861`
 
 
 
