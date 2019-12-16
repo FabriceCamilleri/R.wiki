@@ -59,6 +59,7 @@ Here we can can see the column 2 of X, corresponding to the F1 factor has been d
 This is a fisher test:
 - H0: the factors have no influcences on Y
 - H1: at least one factor has an influence on Y
+
 if the p-value is very small (in general smaller than 5%) we reject H0.
 if the p-value is big (in general greater than 5%) we cannot reject H0.
 
