@@ -87,13 +87,36 @@ This is a fisher test:
 ### How to check if we are in the Gaussian framework
 Checking the assumptions on the noise
 - independancy: by looking at the experimentation
-- gaussianity with:
--- QQ plot, 
--- kolmogorovv test, 
--- shapiro test
 - homoscedasticity (same variances)
--- bartlett test
--- levene test
+- levene test: a Fisher test H0: all variances are equal H1: at least 2 are not
+`summary(aov(abs(model$res)~vent))`
+(here big p.value, so we conclude the variances are equal)
+- bartlett test. (a test by likelihood ratio), assymptotically a Chi square random variable H0: equality of variances H1: variances are not equal
+`bartlett.test(model$res~vent)`
+
+
+- gaussianity with:
+- shapiro test
+`select.est<-Ozone[,"vent"]=='Est'`
+`shapiro.test(Ozone[select.est, "maxO3"])`
+> w observed value and associated p value, here if W is small we prefer it (but better to base decision on pvalue)
+> H0: data are Gaussian  H1: not Gaussian
+> Shapiro-Wilk test used to test the Gaussianity only, and is robust (better than Kolmogorov-Smirnov)
+- checking the noise is Gaussian N(0, sigma square), is also checking the Y1 is Gaussian (N(mu1, sigma square)
+here we are one 1 label, this explain why we can work directly on the response variable and no the residuals
+if we work on the whole dataset, we are obliged to consider the residuals because the response
+for all the individuals are not iid (not the same expectations)
+we have to do this for each label, and for the whole set 
+`qqnorm(Ozone[select.est, "maxO3"])`
+- QQ plot, 
+- kolmogorovv test, 
+
+
+
+
+
+
+
 
 
 
