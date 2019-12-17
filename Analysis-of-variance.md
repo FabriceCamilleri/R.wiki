@@ -1,6 +1,6 @@
 # Analysis of variance
 
-Y=XB+U
+Y=XB+U with U gaussian
 
 ### Creation of the X
 `X=matrix(data=c(rep(1,500), c(rep(1,110), rep(0,390)), c(rep(0,110), rep(1,130), rep(0,260)), c(rep(0,240), rep(1,140), rep(0, 120)), c(rep(0,380), rep(1, 120))), ncol=5)`
@@ -47,6 +47,8 @@ Here we can can see the column 2 of X, corresponding to the F1 factor has been d
 ### Fisher text (ANOVA)
 `anova(VA)`
 
+doable as we are in the gaussian framework
+
 `Analysis of Variance Table`
 
 `Response: Y`
@@ -81,6 +83,17 @@ This is a fisher test:
 `4-2  0.08246674 -0.2576144  0.4225479 0.9240034`
 `4-3 -0.56755212 -0.9017525 -0.2333518 0.0000861`
 
+
+### How to check if we are in the Gaussian framework
+Checking the assumptions on the noise
+- independancy: by looking at the experimentation
+- gaussianity with:
+-- QQ plot, 
+-- kolmogorovv test, 
+-- shapiro test
+- homoscedasticity (same variances)
+-- bartlett test
+-- levene test
 
 
 
